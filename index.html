@@ -4,7 +4,7 @@
     <link rel="icon" type="image/jpeg" href="./hbc-logo.jpg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habib Bridal Collection | Handmade Bridal & Party Wear — V1.9 FIXED</title>
+    <title>Habib Bridal Collection | Handmade Bridal & Party Wear — V1.0</title>
     <meta name="description" content="Discover elegant handmade bridal dresses and party wear at Habib Bridal Collection.">
     <meta name="theme-color" content="#ffffff">
 
@@ -16,7 +16,7 @@
 
 /* =========================================
    HABIB BRIDAL COLLECTION
-   VERSION 1.5
+   VERSION 1.0
    WHITE & CHAMPAGNE GOLD THEME
 ========================================= */
 
@@ -350,9 +350,7 @@ input:focus-visible {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(90deg, rgba(25,22,19,.58), transparent 85%),
-        url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=2000&q=85")
-        center 35% / cover no-repeat;
+        #e9e4dc;
     transform: scale(1.02);
 }
 
@@ -509,11 +507,11 @@ input:focus-visible {
 }
 
 .bridal-image {
-    background-image: url("https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1100&q=85");
+    background-color: #f5f1ea;
 }
 
 .party-image {
-    background-image: url("https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=1100&q=85");
+    background-color: #f5f1ea;
 }
 
 .collection-image::after {
@@ -1054,6 +1052,154 @@ html,body{scrollbar-width:thin;scrollbar-color:#b69a65 #f4f0e8}
 .v20-editor-group label{display:block;margin:12px 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
 .v20-editor-group input,.v20-editor-group textarea,.v20-editor-group select{width:100%;box-sizing:border-box}
 .v20-editor-group small{display:block;margin-top:10px;line-height:1.5;opacity:.75}
+
+
+/* =========================================================
+   HABIB BRIDAL COLLECTION V1.0 — APPROVED VISUAL FIXES
+   Keeps existing Supabase, auth, admin, wishlist and gallery logic.
+========================================================= */
+
+/* Never show stock/default photos while Supabase images are loading. */
+.hero-image {
+    background-color: #e9e4dc;
+}
+.collection-image {
+    background-color: #f5f1ea;
+    background-position: center;
+    background-size: cover;
+}
+
+/* Product covers: square on desktop and mobile. */
+.utility-product {
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+.utility-product > img {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    background: #f5f1ea;
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+.utility-product > img.image-loaded {
+    opacity: 1;
+}
+.utility-product h3,
+.utility-product small,
+.utility-product strong,
+.utility-product p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+.utility-product > p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.55;
+    max-height: calc(1.55em * 4);
+    color: var(--muted);
+    font-size: 12px;
+}
+.utility-product .utility-toolbar {
+    margin-top: auto;
+}
+@media (max-width: 600px) {
+    .utility-product > img {
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* Collection thumbnail background stays clean until its real image arrives. */
+.collection-image {
+    transition: background-image .35s ease, opacity .35s ease;
+}
+
+
+
+/* V1.0 FIX — image appearance */
+.collection-image {
+    background-color: #f5f1ea;
+    transition: background-image .25s ease, filter .25s ease;
+}
+.collection-image.hbc-image-ready {
+    animation: hbcThumbReveal .35s ease-out both;
+}
+@keyframes hbcThumbReveal {
+    from { filter: brightness(.96); }
+    to { filter: brightness(1); }
+}
+.utility-product > img {
+    display:block;
+    width:100%;
+    aspect-ratio:1 / 1;
+    height:auto !important;
+    object-fit:cover;
+    background:#f5f1ea;
+}
+
+
+/* V1.1 navigation + single-scroll layout */
+html { scrollbar-width: thin; scrollbar-color: #b69a65 #f2eee6; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: #f2eee6; }
+html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb { background: #b69a65; border: 2px solid #f2eee6; border-radius: 10px; }
+body:has(.utility-modal.open),
+body:has(.v15-detail-backdrop.open),
+body:has(.v16-category-overlay.open) { overflow: hidden !important; }
+.utility-modal { overflow: hidden !important; overscroll-behavior: contain; }
+.utility-modal .utility-card {
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b69a65 #f2eee6;
+}
+.v15-detail-backdrop { overflow: hidden !important; overscroll-behavior: contain; }
+.v15-detail-panel {
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b69a65 #f2eee6;
+}
+.v16-category-overlay {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b69a65 #f2eee6;
+}
+.utility-modal .utility-card::-webkit-scrollbar,
+.v15-detail-panel::-webkit-scrollbar,
+.v16-category-overlay::-webkit-scrollbar { width: 9px; }
+.utility-modal .utility-card::-webkit-scrollbar-track,
+.v15-detail-panel::-webkit-scrollbar-track,
+.v16-category-overlay::-webkit-scrollbar-track { background: #f2eee6; }
+.utility-modal .utility-card::-webkit-scrollbar-thumb,
+.v15-detail-panel::-webkit-scrollbar-thumb,
+.v16-category-overlay::-webkit-scrollbar-thumb {
+  background: #b69a65; border: 2px solid #f2eee6; border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .utility-modal { padding: 0 !important; }
+  .utility-modal .utility-card { width: 100% !important; }
+  .v15-detail-backdrop { padding: 0 !important; }
+  .v15-detail-panel { max-height: 100dvh; }
+}
+
 </style>
 </head>
 <body>
@@ -1473,19 +1619,35 @@ html,body{scrollbar-width:thin;scrollbar-color:#b69a65 #f4f0e8}
 
         function openUtilityModal(modal) { modal?.classList.add("open"); modal?.setAttribute("aria-hidden", "false"); }
         function closeUtilityModal(modal) { modal?.classList.remove("open"); modal?.setAttribute("aria-hidden", "true"); }
-        document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => closeUtilityModal(document.getElementById(button.dataset.close))));
-        [wishlistModal, adminModal].forEach(modal => modal?.addEventListener("click", e => { if (e.target === modal) closeUtilityModal(modal); }));
+        function requestUtilityClose(modal) {
+            if (modal === adminModal && history.state?.hbcSite && history.state?.hbcView === "admin") {
+                history.back();
+            } else closeUtilityModal(modal);
+        }
+        document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => requestUtilityClose(document.getElementById(button.dataset.close))));
+        [wishlistModal, adminModal].forEach(modal => modal?.addEventListener("click", e => { if (e.target === modal) requestUtilityClose(modal); }));
 
         async function requireSignedIn() {
             await refreshAuthState();
             if (!currentSession) { openAuth(); authMessage.textContent = "Please sign in to continue."; return false; }
             return true;
         }
+        const hbcSignedImageCache = new Map();
         async function signedImageUrl(path) {
             if (!path) return "";
-            const { data, error } = await supabaseClient.storage.from(productBucket).createSignedUrl(path, 3600);
-            if (error) { console.warn("Image URL:", error.message); return ""; }
-            return data?.signedUrl || "";
+            if (/^https?:\/\//i.test(path)) return path;
+            if (hbcSignedImageCache.has(path)) return hbcSignedImageCache.get(path);
+            const request = supabaseClient.storage.from(productBucket).createSignedUrl(path, 60 * 60 * 12)
+                .then(({ data, error }) => {
+                    if (error) { console.warn("Image URL:", error.message); hbcSignedImageCache.delete(path); return ""; }
+                    return data?.signedUrl || "";
+                }).catch(error => {
+                    console.warn("Image URL:", error?.message || error);
+                    hbcSignedImageCache.delete(path);
+                    return "";
+                });
+            hbcSignedImageCache.set(path, request);
+            return request;
         }
         function productCard(product, mode="public") {
             const card = document.createElement("article"); card.className = "utility-product";
@@ -1495,7 +1657,15 @@ html,body{scrollbar-width:thin;scrollbar-color:#b69a65 #f4f0e8}
             const price = document.createElement("strong"); price.textContent = product.price == null ? "Price on request" : "PKR " + Number(product.price).toLocaleString("en-PK");
             const desc = document.createElement("p"); desc.textContent = product.description || "";
             card.append(img,title,category,price,desc);
-            signedImageUrl(product.image_path).then(url => { if (url) img.src = url; else img.style.display = "none"; });
+            signedImageUrl(product.image_path).then(url => {
+                if (url) {
+                    img.onload = () => img.classList.add("image-loaded");
+                    img.onerror = () => { img.style.display = "none"; };
+                    img.src = url;
+                } else {
+                    img.style.display = "none";
+                }
+            });
             const actions = document.createElement("div"); actions.className = "utility-toolbar";
             if (mode === "public") {
                 const save = document.createElement("button"); save.className = "utility-btn"; save.type="button"; save.textContent="♡ SAVE";
@@ -1550,7 +1720,11 @@ html,body{scrollbar-width:thin;scrollbar-color:#b69a65 #f4f0e8}
         }
         async function openAdminPanel() {
             if (!await verifyAdmin()) { if(currentSession) openUtilityModal(adminModal); return; }
-            openUtilityModal(adminModal); await loadAdminProducts();
+            if (!(history.state?.hbcSite && history.state?.hbcView === "admin")) {
+                history.pushState({hbcSite:true,hbcView:"admin"}, "", "#admin");
+            }
+            openUtilityModal(adminModal);
+            await loadAdminProducts();
         }
         document.getElementById("adminOpenButton")?.addEventListener("click",openAdminPanel);
         async function loadAdminProducts() {
@@ -1906,30 +2080,81 @@ html,body{scrollbar-width:thin;scrollbar-color:#b69a65 #f4f0e8}
           finally{v18Save.disabled=false;}
         });
 
-        /* Latest published product cover becomes the matching collection thumbnail. */
+        /* V1.0 FIX — hydrate missing product cover paths and load all homepage images in parallel. */
+        async function v19HydrateProductCovers(){
+          if(!supabaseClient || !Array.isArray(productCache) || !productCache.length)return;
+          const ids=productCache.map(p=>p.id).filter(Boolean);
+          if(!ids.length)return;
+          const {data:photos,error}=await supabaseClient
+            .from("product_images")
+            .select("product_id,image_url,display_order")
+            .in("product_id",ids)
+            .order("display_order",{ascending:true});
+          if(error){console.warn("Product cover lookup:",error.message);return;}
+          const firstPhotoByProduct=new Map();
+          for(const photo of photos||[]){
+            if(photo.product_id && photo.image_url && !firstPhotoByProduct.has(photo.product_id)){
+              firstPhotoByProduct.set(photo.product_id,photo.image_url);
+            }
+          }
+          for(const product of productCache){
+            if(!product.image_path && firstPhotoByProduct.has(product.id)){
+              product.image_path=firstPhotoByProduct.get(product.id);
+            }
+          }
+          if(bridalGrid && partyGrid){
+            bridalGrid.replaceChildren();
+            partyGrid.replaceChildren();
+            const bridal=productCache.filter(p=>p.category==="BRIDAL DRESSES" && p.is_published!==false);
+            const party=productCache.filter(p=>p.category==="PARTY WEAR" && p.is_published!==false);
+            if(!bridal.length)bridalGrid.textContent="Bridal dresses will appear here soon.";
+            else bridal.forEach(p=>bridalGrid.append(productCard(p,"public")));
+            if(!party.length)partyGrid.textContent="Party wear designs will appear here soon.";
+            else party.forEach(p=>partyGrid.append(productCard(p,"public")));
+          }
+        }
+
         async function v19UpdateCollectionThumbnails(){
           const categories=[
             ["BRIDAL DRESSES","#bridal .collection-image"],
             ["PARTY WEAR","#party .collection-image"]
           ];
-          for(const [category,selector] of categories){
+          const tasks=categories.map(async([category,selector])=>{
             const product=productCache
               .filter(p=>p.category===category && p.is_published!==false && p.image_path)
               .sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0))[0];
             const card=document.querySelector(selector);
-            if(!card)continue;
-            if(product){
-              const url=await signedImageUrl(product.image_path);
-              if(url){
-                card.style.backgroundImage=`url("${url}")`;
-                card.style.backgroundSize="cover";
-                card.style.backgroundPosition="center";
-              }
+            if(!card || !product)return;
+            const url=await signedImageUrl(product.image_path);
+            if(url){
+              card.style.backgroundImage=`url("${url}")`;
+              card.style.backgroundSize="cover";
+              card.style.backgroundPosition="center";
+              card.classList.add("hbc-image-ready");
             }
-          }
+          });
+          await Promise.all(tasks);
         }
-        await v20LoadBackgroundChoices();
-        await v19UpdateCollectionThumbnails();
+
+        /* Show homepage background immediately from the saved setting, otherwise latest product cover. */
+        async function v19ApplyFastHomepageBackground(){
+          if(!heroSection)return;
+          let path=await v15GetSetting("hbc_home_background_path");
+          if(!path)path=await v15GetSetting("homepage_background_path");
+          if(!path || path==="__LATEST__"){
+            const latest=productCache
+              .filter(p=>p.is_published!==false && p.image_path)
+              .sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0))[0];
+            path=latest?.image_path||"";
+          }
+          if(path)await v20ApplyBackground(path);
+        }
+
+        await v19HydrateProductCovers();
+        await Promise.all([
+          v19UpdateCollectionThumbnails(),
+          v19ApplyFastHomepageBackground()
+        ]);
 
         /* V2.1 — Chrome browser Back / Forward controls */
         window.addEventListener("popstate",event=>{
@@ -1942,6 +2167,8 @@ html,body{scrollbar-width:thin;scrollbar-color:#b69a65 #f4f0e8}
                 detail.setAttribute("aria-hidden",showProduct?"false":"true");
             }
             if(category) category.classList.toggle("open",view==="category"||(view==="product"&&event.state?.parent==="category"));
+            const admin=document.getElementById("adminModal");
+            if(admin){const showAdmin=view==="admin";admin.classList.toggle("open",showAdmin);admin.setAttribute("aria-hidden",showAdmin?"false":"true");}
         });
 
     });
